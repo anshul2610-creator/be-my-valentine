@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Be My Valentine?</title>
+<style>
+
+        :root { --pink: #ff4d6d; --bg: #fff0f3; }
+
+        body {
+
+            font-family: 'Segoe UI', sans-serif;
+
+            background-color: var(--bg);
+
+            display: flex; justify-content: center; align-items: center;
+
+            height: 100vh; margin: 0; overflow: hidden; touch-action: manipulation;
+
+        }
+
+        .card {
+
+            background: white; padding: 2rem; border-radius: 20px;
+
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+
+            text-align: center; width: 85%; max-width: 350px; z-index: 5;
+
+        }
+
+        .gif-container img { width: 100%; border-radius: 10px; }
+
+        .btn-group {
+
+            display: flex; justify-content: center; align-items: center;
+
+            gap: 15px; margin-top: 25px; min-height: 60px;
+
+        }
+
+        button {
+
+            padding: 12px 25px; font-size: 1rem; font-weight: bold;
+
+            border: none; border-radius: 50px; cursor: pointer;
+
+            transition: transform 0.2s ease-in-out;
+
+        }
+
+        #yesBtn { background-color: var(--pink); color: white; }
+
+        #noBtn { background-color: #eee; color: #666; position: relative; }
+
+        .hidden { display: none; }
+
+        .heart {
+
+            position: absolute; color: var(--pink); font-size: 20px;
+
+            user-select: none; animation: float 3s linear forwards;
+
+        }
+
+        @keyframes float {
+
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+
+        }
+</style>
+</head>
+<body>
+<audio id="celebrationMusic" loop>
+<source src="celebrate.mp3" type="audio/mpeg">
+</audio>
+<div class="card">
+<div id="questionContent">
+<img src="proposal.gif" style="width:100%" alt="Valentine Proposal">
+<h1>Kashish, will you be my valentine?</h1>
+<p id="subtext">"No" seems a bit shy 😈</p>
+<div class="btn-group">
+<button id="yesBtn">Yes 💖</button>
+<button id="noBtn">No 🙈</button>
+</div>
+</div>
+<div id="successContent" class="hidden">
+<img src="proposal.gif" style="width:100%" alt="Success!">
+<h1 style="color: var(--pink)">It's a date!</h1>
+<p>Better start picking an outfit! 😘</p>
+</div>
+</div>
+<script>
+
+        const noBtn = document.getElementById('noBtn');
+
+        const yesBtn = document.getElementById('yesBtn');
+
+        const music = document.getElementById('celebrationMusic');
+
+        const moveButton = (e) => {
+
+            if (e.type === 'touchstart') e.preventDefault();
+
+            const x = Math.random() * (window.innerWidth - 100);
+
+            const y = Math.random() * (window.innerHeight - 50);
+
+            noBtn.style.position = 'fixed';
+
+            noBtn.style.left = `${x}px`;
+
+            noBtn.style.top = `${y}px`;
+
+            const currentScale = parseFloat(yesBtn.style.transform.replace('scale(', '').replace(')', '')) || 1;
+
+            yesBtn.style.transform = `scale(${currentScale + 0.15})`;
+
+        };
+
+        noBtn.addEventListener('mouseover', moveButton);
+
+        noBtn.addEventListener('touchstart', moveButton);
+
+        yesBtn.addEventListener('click', () => {
+
+            document.getElementById('questionContent').classList.add('hidden');
+
+            document.getElementById('successContent').classList.remove('hidden');
+
+            music.play().catch(e => console.log("Audio play failed: Check file name."));
+
+            setInterval(createHeart, 300);
+
+        });
+
+        function createHeart() {
+
+            const heart = document.createElement('div');
+
+            heart.classList.add('heart');
+
+            heart.innerHTML = '❤️';
+
+            heart.style.left = Math.random() * 100 + 'vw';
+
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 5000);
+
+        }
+</script>
+</body>
+</html>
+ 
